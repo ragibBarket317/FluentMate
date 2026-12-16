@@ -190,3 +190,10 @@ See `.env.example`: `MONGODB_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `S
 - Don't put business logic in components or route files.
 - Don't add a new library when a few lines of plain code will do.
 - Don't change the XP, streak, unlock or badge rules without updating this file and the README.
+
+## Mobile app
+
+The React Native (Expo) app lives in `../fluentmate-mobile-app` and uses the same `/api/v1` API with `X-Client: mobile` and Bearer tokens. Everything a page reads also has a GET endpoint for the app: `/me`, `/course`, `/habits`, `/badges`, `/lessons/[lessonSlug]`, `/practice/[setId]`, `/levels/[levelNumber]/exam`, `/report-cards`, `/settings`.
+
+- When you change an API response shape, update the mobile app types in `../fluentmate-mobile-app/src/features/*/types.ts`.
+- When you change XP, streak, unlock, heart or badge rules, update this file, the README and the pure helpers copied to the mobile app (see its README).

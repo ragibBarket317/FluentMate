@@ -8,7 +8,7 @@ import { EXAM_TURN_COUNT } from "@/features/exam/lib/exam-rules";
 import { areAllLessonsPassed } from "@/features/exam/lib/level-lessons";
 import { pickExamTopics } from "@/features/exam/lib/pick-topics";
 import { pickQuizQuestions } from "@/features/exam/lib/pick-quiz-questions";
-import type { ExamStart } from "@/features/exam/types";
+import type { ExamIntroInfo, ExamStart } from "@/features/exam/types";
 import { getPassedSlugs } from "./progress.service";
 import { getGroqConfig } from "./settings.service";
 
@@ -67,4 +67,11 @@ export async function startExam(user: UserDocument, levelNumber: number): Promis
     }
     throw error;
   }
+}
+
+// What the exam intro screen needs. The exam opens only when every lesson of the level is passed.
+export async function getExamIntroForUser(userId: string, levelNumber: number): Promise<ExamIntroInfo> {
+  await assertAllLessonsPassed(userId, levelNumber);
+  const level = findExamLevel(levelNumber);
+  return { levelNumber, levelTitle: level.title, hasGroqKey: (await getGroqConfig(userId)) !== null };
 }
